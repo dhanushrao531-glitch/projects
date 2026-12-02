@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANTHRA A-40 — The Titanium Automatic</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0e;--fg:#ebe9e4;--mut:#8c8e94;--dim:#52545a;--acc:#c9b26a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:inherit}
+body{background:var(--bg);color:var(--fg);font:300 15px/1.7 Jost,"Century Gothic",Futura,"Trebuchet MS",sans-serif;height:700vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 70% at 62% 48%,#1e2128,transparent 70%),radial-gradient(ellipse at 50% 110%,#16181c,transparent 60%)}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hud{position:fixed;z-index:3;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+#logo{left:48px;top:0;padding-top:calc(24px + env(safe-area-inset-top,0px));color:var(--fg);font-weight:400;letter-spacing:.4em}
+#ref{right:48px;top:0;padding-top:calc(26px + env(safe-area-inset-top,0px))}
+#hint{left:50%;bottom:0;transform:translateX(-50%);padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));transition:opacity .4s}
+#gn{position:fixed;z-index:2;left:2vw;bottom:-.1em;font-size:min(30vh,300px);font-weight:300;line-height:1;color:rgba(255,255,255,.05);pointer-events:none}
+#hr{right:5vw;bottom:12vh;font-size:min(12vw,84px);color:var(--fg);letter-spacing:0;font-weight:300;line-height:1;text-transform:none;opacity:0}
+#hr small{font-size:.35em;color:var(--mut);margin-left:6px}
+#nav{position:fixed;z-index:3;right:3vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px}
+#nav a{position:relative;display:block;width:6px;height:6px;border:1px solid var(--dim);border-radius:50%;cursor:pointer}
+#nav a.on{background:var(--acc);border-color:var(--acc)}
+#nav a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--fg);opacity:0;white-space:nowrap;transition:.3s}
+#nav a.on span{opacity:1}
+.p{position:fixed;z-index:3;left:7vw;top:50%;width:min(36vw,440px);transform:translate(0,calc(-50% + var(--y,0px)));opacity:0;pointer-events:none}
+.p.r{left:58vw}
+.p.c{left:50%;top:auto;bottom:14vh;width:min(90vw,560px);text-align:center;transform:translate(-50%,var(--y,0px))}
+.eb{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);margin-bottom:22px}
+.c .eb{justify-content:center}.eb i{width:34px;height:1px;background:var(--dim)}
+h1{font-size:clamp(84px,13vw,190px);line-height:.95;font-weight:500;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.2vw,46px);line-height:1.14;font-weight:400;margin-bottom:20px}
+p{color:var(--mut);font-size:13.5px;max-width:42ch}.c p{margin:0 auto 24px}p b{color:var(--fg);font-weight:400}
+.mt{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}.mt span:first-child{color:var(--fg)}
+.sp{display:flex;gap:56px;margin-top:30px;font-size:12px}.sp div{border-top:1px solid #2a2c31;padding-top:10px;min-width:120px}
+.sp b{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:6px}
+.fb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fb button{font:inherit;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);background:none;border:1px solid #2a2c31;padding:12px 22px;cursor:pointer;transition:.3s}
+.fb button:hover{color:var(--fg)}.fb button.on{color:var(--fg);border-color:var(--a,var(--acc));box-shadow:0 0 18px -6px var(--a,var(--acc))}
+.fl{margin-top:22px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}.fl b{color:var(--fg);font-weight:400;margin-right:22px}
+.err{position:fixed;inset:0;display:grid;place-items:center;z-index:9;color:var(--mut)}
+@media(max-width:760px){#logo{left:20px}#ref,#gn{display:none}#nav{right:14px}#nav a span{display:none}
+.p,.p.r{left:7vw;top:auto;bottom:calc(10vh + env(safe-area-inset-bottom,0px));width:86vw;transform:translate(0,var(--y,0px))}
+.p.c{left:50%;transform:translate(-50%,var(--y,0px))}#hr{bottom:auto;top:20vh}.sp{gap:24px}.fb button{padding:10px 14px}}
+</style></head><body>
+<div id="bg"></div><canvas id="c"></canvas>
+<div class="hud" id="logo">Anthra</div><div class="hud" id="ref">A-40 · The Titanium Automatic</div>
+<div id="nav"></div><div id="gn">00</div>
+<div class="hud" id="hr"><span id="hv">0</span><small>h</small></div>
+<div class="hud" id="hint">Scroll</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const T=THREE,$=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let R;try{R=new T.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true})}catch(e){document.body.insertAdjacentHTML('beforeend','<div class="err">WebGL is required to view this page.</div>');return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const S=new T.Scene(),C=new T.PerspectiveCamera(35,1,.1,60);C.position.z=11;
+
+/* studio environment (soft boxes) for metal reflections */
+const ec=document.createElement('canvas');ec.width=1024;ec.height=512;const g=ec.getContext('2d');
+const eg=g.createLinearGradient(0,0,0,512);eg.addColorStop(0,'#33363e');eg.addColorStop(.5,'#0d0e11');eg.addColorStop(1,'#1c1d22');g.fillStyle=eg;g.fillRect(0,0,1024,512);
+g.fillStyle='#fff';[[100,80,280,36,.95],[620,50,220,30,.8],[400,190,46,160,.9],[860,170,40,130,.7],[250,330,160,24,.5]].forEach(r=>{g.globalAlpha=r[4];g.fillRect(r[0],r[1],r[2],r[3])});
+const et=new T.CanvasTexture(ec);et.encoding=T.sRGBEncoding;
+S.environment=new T.PMREMGenerator(R).fromEquirectangular(et).texture;
+const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(3,4,7);S.add(dl);
+const rl=new T.DirectionalLight(0x8fa0ff,.7);rl.position.set(-6,2,-3);S.add(rl);S.add(new T.AmbientLight(0xffffff,.12));
+
+/* materials */
+const DS=T.DoubleSide,mB=new T.MeshStandardMaterial({color:0xb4b8bd,metalness:1,roughness:.38,side:DS}),
+mP=new T.MeshStandardMaterial({color:0xc4c8cc,metalness:1,roughness:.14,side:DS}),
+mC=new T.MeshStandardMaterial({color:0xb4b8bd,metalness:1,roughness:.38,flatShading:true}),
+mG=new T.MeshStandardMaterial({color:0xc9a24a,metalness:1,roughness:.3}),
+mBr=new T.MeshStandardMaterial({color:0x8a6a2e,metalness:.9,roughness:.5}),
+mGl=new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transparent:true,opacity:.13,envMapIntensity:2.2,depthWrite:false});
+
+/* watch parts (axis = +Z towards viewer) */
+const W=new T.Group(),P={};['crystal','bezel','dial','move','mid','back','brace'].forEach(n=>{P[n]=new T.Group();W.add(P[n])});S.add(W);
+const add=(p,geo,mat,x=0,y=0,z=0)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);P[p].add(m);return m};
+const lathe=pts=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),72).rotateX(Math.PI/2);
+const cyl=(r,h,s=32)=>new T.CylinderGeometry(r,r,h,s).rotateX(Math.PI/2);
+
+add('crystal',new T.CircleGeometry(1.74,64),mGl,0,0,.54);
+add('bezel',lathe([[1.74,.3],[2,.3],[2,.44],[1.94,.5],[1.82,.5],[1.74,.44],[1.74,.3]]),mB);
+for(let i=0;i<12;i++){const a=i*Math.PI/6;add('bezel',cyl(.06,.06,14),mP,Math.sin(a)*1.88,Math.cos(a)*1.88,.5)}
+add('mid',lathe([[1.74,-.46],[1.9,-.46],[2,-.4],[2,.3],[1.74,.3]]),mB);
+add('mid',new T.CylinderGeometry(.2,.2,.34,14).rotateZ(Math.PI/2),mC,2.1,0,0);
+add('back',cyl(1.86,.1,48),mB,0,0,-.5);
+
+/* dial */
+const dc=document.createElement('canvas');dc.width=dc.height=1024;const d=dc.getContext('2d'),dt=new T.CanvasTexture(dc);dt.encoding=T.sRGBEncoding;dt.anisotropy=8;
+function drawDial(){const c=512,F=w=>`${w} 90px Jost,"Century Gothic",sans-serif`;
+const gr=d.createRadialGradient(c,c,20,c,c,c);gr.addColorStop(0,'#4b515d');gr.addColorStop(1,'#1a1d24');d.fillStyle=gr;d.fillRect(0,0,1024,1024);
+d.save();d.translate(c,c);d.lineWidth=2;for(let i=0;i<240;i++){d.rotate(Math.PI/120);d.strokeStyle=`rgba(255,255,255,${i%3?.025:.075})`;d.beginPath();d.moveTo(30,0);d.lineTo(505,0);d.stroke()}d.restore();
+d.fillStyle='#ebe9e4';
+for(let i=0;i<60;i++){d.save();d.translate(c,c);d.rotate(i*Math.PI/30);if(i%5)d.fillRect(-1.5,-492,3,12);else d.fillRect(-5,-476,10,58);d.restore()}
+d.textAlign='center';d.textBaseline='middle';
+for(let n=1;n<=12;n++){if(n==3)continue;const a=n*Math.PI/6;d.font=F(n%6?300:500);d.fillText(n,c+Math.sin(a)*335,c-Math.cos(a)*335+4)}
+const ring=(y)=>{d.fillStyle='#10131b';d.strokeStyle='#c9a24a';d.lineWidth=9;d.beginPath();d.arc(c,y,80,0,7);d.fill();d.stroke()};
+ring(c-195);d.fillStyle='#d8d4c8';d.beginPath();d.arc(c-6,c-195,48,0,7);d.fill();d.fillStyle='#10131b';d.beginPath();d.arc(c+26,c-205,38,0,7);d.fill();
+d.fillStyle='#8a8f9c';for(let i=0;i<14;i++){d.fillRect(c+10+(i*37%60),c-250+(i*53%110),3,3)}
+ring(c+195);d.beginPath();for(let i=0;i<32;i++){const r=i%2?34:44,a=i*Math.PI/16;d.lineTo(c+r*Math.cos(a),c+195+r*Math.sin(a))}d.closePath();d.fillStyle='#b8bcc2';d.fill();d.fillStyle='#c0392b';d.beginPath();d.arc(c+52,c+215,7,0,7);d.fill();
+d.strokeStyle='#ebe9e4';d.lineWidth=4;d.strokeRect(c+282,c-36,106,72);d.fillStyle='#0c0d10';d.fillRect(c+282,c-36,106,72);
+d.fillStyle='#ebe9e4';d.font=F(400).replace('90','54');d.fillText(new Date().getDate(),c+335,c+3);
+d.font=F(500).replace('90','46');try{d.letterSpacing='7px'}catch(e){}d.fillText('ANTHRA',c-170,c+22);
+d.font=F(300).replace('90','15');d.fillStyle='#9a9ca3';d.fillText('INSTRUMENTS',c-170,c+66);d.font=F(300).replace('90','21');d.fillText('AUTOMATIC',c+170,c-8);
+dt.needsUpdate=true}
+drawDial();if(document.fonts)document.fonts.load('300 90px Jost').then(drawDial);
+add('dial',new T.CircleGeometry(1.72,72),new T.MeshStandardMaterial({map:dt,metalness:.2,roughness:.6}),0,0,.26);
+const hand=(len,w,tail,mat,z)=>{const s=new T.Shape();s.moveTo(0,-tail);s.lineTo(w,0);s.lineTo(0,len);s.lineTo(-w,0);s.closePath();
+const h=new T.Group();h.add(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.02,bevelEnabled:false}),mat));h.position.z=z;P.dial.add(h);return h};
+const hH=hand(1.0,.075,.15,mP,.3),hM=hand(1.5,.055,.2,mP,.33),hS=hand(1.62,.014,.4,mG,.36);add('dial',cyl(.08,.1,20),mP,0,0,.37);
+
+/* movement */
+add('move',cyl(1.62,.06,48),mBr,0,0,-.12);const gears=[];
+for(let i=0;i<7;i++){const r=.3+((i*37)%5)*.08,a=i*2.4,dd=(.2+i*.13)*1.3;gears.push(add('move',cyl(r,.05,12+i*2),i%2?mG:mP,Math.cos(a)*dd,Math.sin(a)*dd,-.08+i*.03));}
+[[.9,.5],[-.7,.9],[.3,-1]].forEach(p=>add('move',new T.SphereGeometry(.07,12,8),new T.MeshStandardMaterial({color:0xb32d2d,roughness:.2}),p[0],p[1],.14));
+
+/* bracelet: Oyster-style, grows straight out of the case (no lugs). Path = superellipse loop behind the case */
+const pp=3,ry=3,rz=1.85,zc=-1.85,o=new T.Object3D(),pw=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e);
+const sp=th=>[ry*pw(Math.sin(th),2/pp),zc+rz*pw(Math.cos(th),2/pp)];
+const th0=Math.asin(Math.pow(1.63/ry,pp/2)),MS=800,tb=[[th0,0]];let L=0,pr=sp(th0);
+for(let k=1;k<=MS;k++){const th=th0+(2*Math.PI-2*th0)*k/MS,q=sp(th);L+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);pr=q;tb.push([th,L])}
+const thAt=l=>{let k=1;while(k<MS&&tb[k][1]<l)k++;const a=tb[k-1],b=tb[k];return a[0]+(b[0]-a[0])*(l-a[1])/((b[1]-a[1])||1)};
+const at=s=>{const th=thAt(s*L),q=sp(th),e=sp(th+.003),b=sp(th-.003);return[q[0],q[1],Math.atan2(e[1]-b[1],e[0]-b[0]),1-.2*Math.sin(Math.PI*s)]};
+const N=Math.round(L/.28)+1;
+const OL=new T.InstancedMesh(new T.BoxGeometry(.45,.27,.14),mB,N*2),CL=new T.InstancedMesh(new T.BoxGeometry(.56,.27,.15),mB,N),RL=new T.InstancedMesh(new T.BoxGeometry(.04,.275,.152),mP,N*4);
+const put=(M,k,x,y,z,a,w)=>{o.position.set(x*w,y,z);o.rotation.set(a,0,0);o.scale.set(w,1,1);o.updateMatrix();M.setMatrixAt(k,o.matrix)};
+let n=0;for(let i=0;i<N;i++){const s=i/(N-1);if(Math.abs(s-.5)*L<.5)continue;const q=at(s);
+put(OL,2*n,-.525,q[0],q[1],q[2],q[3]);put(OL,2*n+1,.525,q[0],q[1],q[2],q[3]);put(CL,n,0,q[0],q[1],q[2],q[3]);
+[-.73,-.26,.26,.73].forEach((x,j)=>put(RL,4*n+j,x,q[0],q[1],q[2],q[3]));n++}
+OL.count=2*n;CL.count=n;RL.count=4*n;[OL,CL,RL].forEach(m=>{m.frustumCulled=false;P.brace.add(m)});
+[[1.18,.95,.2,mP],[.9,.7,.215,mB]].forEach(c=>{const m=new T.Mesh(new T.BoxGeometry(c[0],c[1],c[2]),c[3]);m.position.set(0,0,zc-rz-.02);P.brace.add(m)});
+
+/* smaller watch head (bracelet keeps its width) */
+['crystal','bezel','dial','move','mid','back'].forEach(n=>P[n].scale.setScalar(.88));
+/* finishes */
+const F=[['Titanium','A-40/01',0xb4b8bd,.38,.14,'#c9b26a'],['Onyx','A-40/02',0x1d2026,.3,.1,'#6f86e0'],['Bronze','A-40/03',0xa56b38,.36,.14,'#d49a5a'],['Slate','A-40/04',0x59626e,.4,.16,'#9aa6b4']];
+let fi=0;const tc=new T.Color();
+
+/* chapters: [rx, ry, rz, x(frac of half-width), y(frac of half-height), scale, explode] */
+const K=[[.08,-.35,0,.36,0,1.15,0],[.12,-1,.04,.42,0,.95,0],[.05,-.28,0,.42,0,1.5,0],[0,0,0,-.42,0,1.38,0],[.1,-1.42,0,.1,0,.82,1],[.1,-1.12,.08,.4,0,1.05,0],[.05,-.2,0,0,.34,.62,0]];
+const NM=['Cover','Thesis','Case','Dial','Calibre','Bracelet','Finishes'];
+const X=[`<div class=eb><i></i>Anthra — Instrument Watches</div><h1>A-40</h1><div class=mt><span>The Titanium Automatic</span><span>40 mm</span><span>Ref. A-40/01</span><span>Titanium</span></div>`,
+['Built to be looked at<br>through a lens.','The A-40 is machined from grade-5 titanium, brushed in one direction, then every edge is cut back and <b>polished to a mirror line</b>. Under macro you find the finishing; at arm’s length you simply see it hold the light.'],
+['Brushed flanks,<br>mirror chamfers.','Forty millimetres of grade-5 titanium. The flanks carry one straight brush; every edge between them is chamfered and polished until it draws a white line of light. The crown sits recessed; the bezel meets the crystal without a step.','<div class=sp><div><b>Height</b>9.6 mm</div><div><b>Water</b>100 m, screwed crown</div></div>'],
+['Anthracite,<br>edge to edge.','An anthracite sunburst under sapphire coated on its inner face, so the residual reflection is a faint violet ring rather than a white sheet. Moonphase at twelve, the escapement open at six, the date at three.'],
+['AC-01,<br>taken apart.','Twenty-six jewels, forty-one hours from a full wind, adjusted in five positions. Shown here the honest way — in pieces.'],
+['The same light,<br>again.','Outer links brushed with the case, centre links polished with the chamfers, so the bracelet carries the same two finishes down the wrist. Screwed pins, a twenty-to-sixteen taper, and a clasp with nothing written on it.'],
+['Four metals.','One case, four treatments. Titanium is the reference.',`<div class=fb>${F.map((f,k)=>`<button data-k=${k} class="${k?'':'on'}">${f[0]}</button>`).join('')}</div><div class=fl><b id=fn>Titanium</b><span id=fr>A-40/01</span></div>`]];
+const panels=X.map((x,i)=>{const e=document.createElement('section');e.className='p'+(i==3?' r':'')+(i==6?' c':'');
+e.innerHTML=typeof x=='string'?x:`<div class=eb><i></i>0${i} — ${NM[i]}</div><h2>${x[0]}</h2><p>${x[1]}</p>${x[2]||''}`;
+if(i==6)e.firstChild.remove();document.body.append(e);return e});
+panels[6].insertAdjacentHTML('afterbegin','<div class=eb>06 — Finishes</div>');
+const nav=$('#nav');NM.forEach((n,i)=>{const a=document.createElement('a');a.innerHTML=`<span>${n}</span>`;a.onclick=()=>scrollTo({top:i*innerHeight,behavior:'smooth'});nav.append(a)});
+const dots=[...nav.children];
+document.addEventListener('click',e=>{const b=e.target.closest('.fb button');if(!b)return;fi=+b.dataset.k;
+document.querySelectorAll('.fb button').forEach(x=>x.classList.toggle('on',x==b));
+$('#fn').textContent=F[fi][0];$('#fr').textContent=F[fi][1];panels[6].style.setProperty('--a',F[fi][5])});
+
+/* loop */
+const Z={crystal:5.2,bezel:3.6,dial:2.2,move:.9,mid:-.6,back:-1.7,brace:-2.7};
+let cur=K[0].slice(),mx=0,my=0,sx=0,sy=0,act=-1;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};addEventListener('resize',size);size();
+function frame(t){requestAnimationFrame(frame);
+const f=cl(scrollY/innerHeight,0,6),i=Math.min(Math.floor(f),5),q=cl((f-i-.3)/.4),u=q*q*(3-2*q);
+cur=cur.map((v,k)=>v+(K[i][k]+(K[i+1][k]-K[i][k])*u-v)*.075);sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
+const asp=innerWidth/innerHeight,port=asp<1,hh=Math.tan(.30543)*11,hw=hh*asp,fit=port?Math.min(1,asp*1.55):1,e=cur[6];
+W.rotation.set(cur[0]+sy*.1,cur[1]+sx*.2,cur[2]);
+W.position.set(port?0:cur[3]*hw,cur[4]*hh+(port?hh*.22:0)+Math.sin(t/1400)*.05,0);
+W.scale.setScalar(cur[5]*fit*(port?1-.45*e:1));
+for(const n in Z)P[n].position.z=Z[n]*e;
+const now=new Date(),s=now.getSeconds()+now.getMilliseconds()/1000,m=now.getMinutes()+s/60,h=now.getHours()%12+m/60;
+hS.rotation.z=-s*Math.PI/30;hM.rotation.z=-m*Math.PI/30;hH.rotation.z=-h*Math.PI/6;
+gears.forEach((g,k)=>g.rotation.z+=(k%2?1:-1)*.004*(1+k*.2));
+const fc=F[fi];tc.set(fc[2]);[mB,mC,mP].forEach(x=>x.color.lerp(tc,.08));
+[mB,mC].forEach(x=>x.roughness+=(fc[3]-x.roughness)*.08);mP.roughness+=(fc[4]-mP.roughness)*.08;
+panels.forEach((p,k)=>{const o=cl(1-(Math.abs(f-k)-.15)/.3);p.style.opacity=o;p.style.setProperty('--y',(k-f)*60+'px');p.style.pointerEvents=o>.5?'auto':'none'});
+const hr=$('#hr');hr.style.opacity=panels[4].style.opacity;$('#hv').textContent=Math.round(41*cl(1-(Math.abs(f-4)-.1)/.4));
+$('#hint').style.opacity=f<5.5?1:0;
+const a=Math.round(f);if(a!=act){act=a;dots.forEach((x,k)=>x.classList.toggle('on',k==a));$('#gn').textContent='0'+a}
+R.render(S,C)}
+requestAnimationFrame(frame);
+})();
+</script></body></html>

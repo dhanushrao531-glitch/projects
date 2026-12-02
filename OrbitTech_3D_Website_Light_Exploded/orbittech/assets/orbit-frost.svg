@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-label="ORBIT FROST AIO">
+      <defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#dfeaf3"/></linearGradient>
+      <radialGradient id="gl"><stop stop-color="#7557e8" stop-opacity=".25"/><stop offset="1" stop-color="#7557e8" stop-opacity="0"/></radialGradient></defs>
+      <rect width="300" height="150" rx="20" fill="url(#bg)"/><circle cx="150" cy="78" r="74" fill="url(#gl)"/><circle cx="150" cy="76" r="46" fill="#162940"/><circle cx="150" cy="76" r="12" fill="#dbeaf5"/><path d="M150 29c25 18 20 35 0 47 25 12 22 31 0 47-2-23-13-36-27-29-1-20 8-47 27-65z" fill="none" stroke="#7557e8" stroke-width="5"/>
+      <text x="150" y="143" text-anchor="middle" font-family="Inter,Arial" font-size="10" font-weight="700" letter-spacing="1.3" fill="#5b7089">COOLING</text>
+    </svg>

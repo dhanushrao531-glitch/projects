@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-label="ORBIT MECH K75">
+      <defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#dfeaf3"/></linearGradient>
+      <radialGradient id="gl"><stop stop-color="#1389e6" stop-opacity=".25"/><stop offset="1" stop-color="#1389e6" stop-opacity="0"/></radialGradient></defs>
+      <rect width="300" height="150" rx="20" fill="url(#bg)"/><circle cx="150" cy="78" r="74" fill="url(#gl)"/><rect x="27" y="50" width="246" height="68" rx="14" fill="#16283f"/><g fill="#dbe7ef"><rect x="47" y="63" width="22" height="12" rx="3"/><rect x="75" y="63" width="22" height="12" rx="3"/><rect x="103" y="63" width="22" height="12" rx="3"/><rect x="131" y="63" width="22" height="12" rx="3"/><rect x="159" y="63" width="22" height="12" rx="3"/><rect x="187" y="63" width="22" height="12" rx="3"/><rect x="215" y="63" width="35" height="12" rx="3"/><rect x="57" y="86" width="150" height="12" rx="3"/></g><path d="M220 88h26" stroke="#1389e6" stroke-width="4"/>
+      <text x="150" y="143" text-anchor="middle" font-family="Inter,Arial" font-size="10" font-weight="700" letter-spacing="1.3" fill="#5b7089">KEYBOARD</text>
+    </svg>

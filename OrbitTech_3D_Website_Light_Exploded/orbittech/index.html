@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitTech — Power Your Setup</title>
+  <meta name="description" content="OrbitTech futuristic PC components and gaming peripherals store." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loader"><div class="loader-ring"></div><div>INITIALIZING ORBITTECH</div></div>
+
+  <canvas id="scene"></canvas>
+  <div class="noise"></div>
+  <div class="vignette"></div>
+
+  <header class="nav glass">
+    <a class="brand" href="#home"><span class="brand-mark">O</span><span>OrbitTech</span></a>
+    <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#components">Components</a>
+      <a href="#peripherals">Peripherals</a>
+      <a href="#builder">Build PC</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <div class="nav-actions">
+      <button data-modal="search">⌕</button>
+      <button data-modal="wishlist">♡ <span id="wishCount">0</span></button>
+      <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page hero scene-section" data-scene="home">
+      <div class="content left">
+        <p class="eyebrow">NEXT-GEN HARDWARE • INDIA</p>
+        <h1>POWER YOUR<br><span>SETUP.</span></h1>
+        <p class="lede">Premium PC components engineered for your next level. Explore a cinematic hardware universe built around your scroll.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#components">Explore Components</a>
+          <a class="btn ghost" href="#builder">Build Your Setup</a>
+        </div>
+        <div class="stats">
+          <div><b>500+</b><span>Products</span></div>
+          <div><b>4.8★</b><span>Avg. rating</span></div>
+          <div><b>24/7</b><span>Support</span></div>
+        </div>
+      </div>
+      <div class="hero-hud glass">
+        <div><span>SCROLL TO ENTER</span><b>01</b></div>
+        <div class="hud-line"></div>
+        <div><small>LIGHT 3D ENVIRONMENT • SCROLL TO SPLIT</small><i></i></div>
+      </div>
+    </section>
+
+    <section id="components" class="page scene-section" data-scene="components">
+      <div class="content section-copy">
+        <p class="eyebrow">02 • COMPONENTS</p>
+        <h2>ENGINEERED FOR<br><span>PERFORMANCE.</span></h2>
+        <p>Graphics cards, CPUs, RAM, SSDs and the rest of your build — presented inside a living 3D hardware environment.</p>
+        <div class="chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="GPU">GPU</button>
+          <button class="chip" data-filter="CPU">CPU</button>
+          <button class="chip" data-filter="RAM">RAM</button>
+          <button class="chip" data-filter="Storage">SSD</button>
+          <button class="chip" data-filter="Cooling">Cooling</button>
+        </div>
+      </div>
+      <div class="product-grid" id="componentGrid"></div>
+    </section>
+
+    <section id="peripherals" class="page scene-section" data-scene="peripherals">
+      <div class="content section-copy">
+        <p class="eyebrow">03 • GAMING PERIPHERALS</p>
+        <h2>PRECISION MEETS<br><span>PERFORMANCE.</span></h2>
+        <p>Mechanical keyboards, gaming mice, headsets, controllers and desk essentials tuned for play.</p>
+      </div>
+      <div class="product-grid" id="peripheralGrid"></div>
+      <div class="feature-note glass">
+        <b>SCROLL THE WORLD.</b>
+        <span>The 3D mouse in the scene rotates, while the camera moves through particles and light layers.</span>
+      </div>
+    </section>
+
+    <section id="builder" class="page scene-section" data-scene="builder">
+      <div class="content section-copy">
+        <p class="eyebrow">04 • BUILD YOUR PC</p>
+        <h2>BUILD YOUR<br><span>ORBIT.</span></h2>
+        <p>Configure the core of your machine. Scroll through an exploded 3D build where the CPU, RAM, GPU and cooling components split apart, float, and lock back into the chassis.</p>
+      </div>
+      <div class="builder-panel glass">
+        <label>CPU
+          <select id="cpuSelect">
+            <option value="14999">Ryzen 5 7600 — ₹14,999</option>
+            <option value="24999">Core i5-14600K — ₹24,999</option>
+            <option value="33999">Ryzen 7 7800X3D — ₹33,999</option>
+          </select>
+        </label>
+        <label>GPU
+          <select id="gpuSelect">
+            <option value="54999">GeForce RTX 4060 Ti — ₹54,999</option>
+            <option value="69999">GeForce RTX 4070 — ₹69,999</option>
+            <option value="109999">GeForce RTX 4080 SUPER — ₹1,09,999</option>
+          </select>
+        </label>
+        <label>RAM
+          <select id="ramSelect">
+            <option value="6999">32GB DDR5 — ₹6,999</option>
+            <option value="10999">64GB DDR5 — ₹10,999</option>
+          </select>
+        </label>
+        <label>STORAGE
+          <select id="storageSelect">
+            <option value="6499">1TB NVMe SSD — ₹6,499</option>
+            <option value="11999">2TB NVMe SSD — ₹11,999</option>
+          </select>
+        </label>
+        <label>COOLING
+          <select id="coolingSelect">
+            <option value="4999">240mm AIO — ₹4,999</option>
+            <option value="7499">360mm AIO — ₹7,499</option>
+          </select>
+        </label>
+        <label>CASE
+          <select id="caseSelect">
+            <option value="5999">Orbit X Mid Tower — ₹5,999</option>
+            <option value="8999">Orbit X Glass Pro — ₹8,999</option>
+          </select>
+        </label>
+        <div class="price-row"><span>Estimated Build Price</span><b id="buildPrice">₹89,404</b></div>
+        <button class="btn primary full" id="addBuild">Add Build to Cart</button>
+      </div>
+      <div class="assembly-status glass"><b id="assemblyText">SYSTEM READY</b><span>Scroll to assemble • drag to rotate scene</span></div>
+    </section>
+
+    <section id="shop" class="page scene-section" data-scene="shop">
+      <div class="content section-copy">
+        <p class="eyebrow">05 • SHOP</p>
+        <h2>UPGRADE YOUR<br><span>ORBIT.</span></h2>
+        <p>Featured gear for a complete gaming setup, with cinematic product cards and fast front-end cart interactions.</p>
+      </div>
+      <div class="product-grid" id="shopGrid"></div>
+      <div class="finale glass">
+        <div>
+          <p class="eyebrow">ORBITTECH SYSTEM ONLINE</p>
+          <h3>BUILD. PLAY. EVOLVE.</h3>
+          <p>Your next setup starts here.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="#shop">Shop Now</a>
+          <a class="btn ghost" href="#components">Explore Components</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer glass">
+    <div class="drawer-head"><h3>Your Cart</h3><button id="closeCart">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="drawer-total"><span>Total</span><b id="cartTotal">₹0</b></div>
+    <button class="btn primary full" id="checkoutBtn">Demo Checkout</button>
+  </aside>
+
+  <div id="toast"></div>
+
+  <div id="modal" class="modal-backdrop">
+    <div class="modal glass">
+      <button class="modal-close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img" aria-label="ORBIT DDR5 32GB">
+      <defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#dfeaf3"/></linearGradient>
+      <radialGradient id="gl"><stop stop-color="#19a974" stop-opacity=".25"/><stop offset="1" stop-color="#19a974" stop-opacity="0"/></radialGradient></defs>
+      <rect width="300" height="150" rx="20" fill="url(#bg)"/><circle cx="150" cy="78" r="74" fill="url(#gl)"/><rect x="38" y="53" width="234" height="49" rx="7" fill="#182942"/><path d="M60 65h190M60 91h190" stroke="#6fd7ff" stroke-width="4"/><circle cx="70" cy="43" r="5" fill="#19a974"/><circle cx="92" cy="43" r="5" fill="#19a974"/><circle cx="114" cy="43" r="5" fill="#19a974"/>
+      <text x="150" y="143" text-anchor="middle" font-family="Inter,Arial" font-size="10" font-weight="700" letter-spacing="1.3" fill="#5b7089">RAM</text>
+    </svg>
